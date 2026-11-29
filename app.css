@@ -169,7 +169,7 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
   html,body{background:#030303}
   .app{height:100vh;height:100svh}
   .down{display:none!important}
-  .dock{position:fixed!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+  .dock{position:fixed!important;bottom:calc(env(safe-area-inset-bottom,0px) + 4px)!important}
   .footer{bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))!important}
   .screen.assistant-screen.active{
     display:flex;
@@ -185,5 +185,18 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
   .assistant-screen .quick{flex:none}
   .assistant-screen .command{width:calc(100% + 22px);flex:none}
   .assistant-screen .voice-caption{flex:none}
+  .overlay{
+    position:fixed;
+    inset:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);
+    border-radius:28px;
+    padding:20px 15px 14px;
+    transform:translateY(32px);
+    transition:opacity .3s ease,transform .34s cubic-bezier(.2,.8,.2,1);
+  }
+  .overlay.open{animation:supportBottomIn .34s cubic-bezier(.2,.8,.2,1) both}
+  .overlay .messages{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .modal{position:fixed;align-items:flex-end;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+  .modal-box{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);border-radius:26px 26px 22px 22px}
 }
+@keyframes supportBottomIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
 
