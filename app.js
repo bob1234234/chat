@@ -495,14 +495,17 @@
   }
   const voiceCaption=$('.voice-caption');voiceCaption.id='voicePreview';voiceCaption.setAttribute('role','button');voiceCaption.tabIndex=0;voiceCaption.setAttribute('aria-label','Play Yo, Chat voice preview');
   voiceCaption.addEventListener('click',()=>speak(`${data.prefs.wake}. Voice preview.`,true));voiceCaption.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();speak(`${data.prefs.wake}. Voice preview.`,true);}});
+  let wakePhraseMode = false;
+  let wakePhraseHeard = false;
   function beginListening() {
     const API=window.SpeechRecognition||window.webkitSpeechRecognition;
     if(!API){toast('Voice recognition is unavailable here. Type a command instead.');return;}
-    if(recognition){recognition.stop();recognition=null;const partial=listeningTranscript.trim();listeningTranscript='';if(partial){setOrbState('processing');setTimeout(()=>{if(window.ChatFeatures?.handleText)window.ChatFeatures.handleText(partial);else handleCommand(partial);},180);}else setOrbState('idle');return;}
-    recognition=new API();recognition.lang=navigator.language||'en-US';recognition.interimResults=true;recognition.continuous=false;
-    recognition.onstart=()=>{listeningTranscript='';setOrbState('listening');window.ChatFeatures?.startMeter?.();};recognition.onresult=e=>{let final='';for(let i=e.resultIndex;i<e.results.length;i++){const result=e.results[i];listeningTranscript=result[0].transcript;if(result.isFinal)final+=result[0].transcript;}if(final){$('#commandInput').value=final;listeningTranscript='';setOrbState('processing');setTimeout(()=>{recognition=null;if(window.ChatFeatures?.handleText)window.ChatFeatures.handleText(final);else handleCommand(final);},400);}};
+    if(recognition){wakePhraseMode=false;wakePhraseHeard=false;recognition.stop();recognition=null;setOrbState('idle');toast('Wake phrase listening stopped');return;}
+    wakePhraseMode=true;wakePhraseHeard=false;
+    recognition=new API();recognition.lang=navigator.language||'en-US';recognition.interimResults=true;recognition.continuous=true;
+    recognition.onstart=()=>{listeningTranscript='';setOrbState('listening');toast(`Listening for ${data.prefs.wake || 'Yo, Chat'}`);window.ChatFeatures?.startMeter?.();};recognition.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;const heard=e.results[i][0].transcript.trim();const wake=(data.prefs.wake||'Yo, Chat').trim();if(!wakePhraseHeard&&heard.toLowerCase().includes(wake.toLowerCase())){wakePhraseHeard=true;toast('I’m listening');continue;}if(wakePhraseHeard){wakePhraseHeard=false;recognition?.stop();recognition=null;wakePhraseMode=false;setOrbState('processing');if(window.ChatFeatures?.handleText)window.ChatFeatures.handleText(heard);else handleCommand(heard);return;}}};
     recognition.onerror=e=>{recognition=null;setOrbState('idle');toast(e.error==='not-allowed'?'Microphone access was denied. You can type instead.':'Voice input ended. Try typing your command.');};
-    recognition.onend=()=>{if(recognition){recognition=null;setOrbState('idle');}};
+    recognition.onend=()=>{if(recognition&&wakePhraseMode){try{recognition.start();return;}catch{}}recognition=null;setOrbState('idle');};
     try{recognition.start();}catch{recognition=null;setOrbState('idle');toast('Voice input could not start.');}
   }
   $('#orb').addEventListener('click',beginListening);$('#orb').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();beginListening();}});
