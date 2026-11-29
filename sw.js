@@ -1,5 +1,5 @@
-const CACHE = 'chat-v12-shell-v15';
-const FILES = ['./', './index.html', './app.css?v=15', './app.css', './app.js?v=14', './features.js?v=14', './app.js', './features.js', './manifest.webmanifest', './icon.svg', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
+const CACHE = 'chat-v12-shell-v16';
+const FILES = ['./', './index.html', './app.css?v=16', './app.css', './app.js?v=16', './features.js?v=16', './app.js', './features.js', './manifest.webmanifest', './icon.svg', './icons/apple-touch-icon.png', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
   self.skipWaiting();
