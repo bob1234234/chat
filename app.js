@@ -62,7 +62,7 @@
   function setProfileUI() {
     const profile = currentProfile();
     $('#profileName').textContent = profile?.name || 'Guest';
-    $('#profileState').textContent = profile ? (profile.email || profile.phone || 'Local demo profile') + ' � Local demo' : 'Not signed in';
+    $('#profileState').textContent = profile ? (profile.email || profile.phone || 'Local demo profile') + ' · Local demo' : 'Not signed in';
     const avatar = $('#avatar');
     const oldImg = $('img', avatar);
     if (oldImg) oldImg.remove();
@@ -143,7 +143,7 @@
     closePanel();
     $('#app').classList.add('panel-open');
     panelOverlay = document.createElement('section'); panelOverlay.className = 'panel-overlay open'; panelOverlay.setAttribute('role','dialog'); panelOverlay.setAttribute('aria-modal','true');
-    panelOverlay.innerHTML = `<header class="panel-head"><h2>${esc(title)}</h2><button class="panel-close" aria-label="Close">x</button></header><div class="panel-subtitle">${esc(subtitle)}</div><div class="panel-body">${bodyHTML}</div>`;
+    panelOverlay.innerHTML = `<header class="panel-head"><h2>${esc(title)}</h2><button class="panel-close" aria-label="Close">×</button></header><div class="panel-subtitle">${esc(subtitle)}</div><div class="panel-body">${bodyHTML}</div>`;
     $('#app').append(panelOverlay);
     $('.panel-close', panelOverlay).addEventListener('click', closePanel);
     return panelOverlay;
@@ -179,7 +179,7 @@
   function appendSupportMessage(item) {
     const messages = $('#messages');
     const wrap = document.createElement('div'); wrap.className = 'message' + (item.mine ? ' mine' : '');
-    const by = document.createElement('div'); by.className = 'byline'; by.textContent = `${item.who} � ${stamp(item.at)}`; wrap.append(by);
+    const by = document.createElement('div'); by.className = 'byline'; by.textContent = `${item.who} · ${stamp(item.at)}`; wrap.append(by);
     const bubble = document.createElement('div'); bubble.className = 'bubble';
     (item.images || []).forEach(src => { const img = document.createElement('img'); img.src = src; img.alt = 'Attached photo'; bubble.append(img); });
     if (item.text) bubble.append(document.createTextNode(item.text));
@@ -197,8 +197,8 @@
     data.support.forEach(appendSupportMessage);
     messages.scrollTop = messages.scrollHeight;
     const small = $('.support-agent small');
-    small.textContent = 'AI support � Demo � No live service connected';
-    $('#local-note').textContent = 'Demo chat � Messages and photos stay on this device';
+    small.textContent = 'AI support · Demo · No live service connected';
+    $('#local-note').textContent = 'Demo chat · Messages and photos stay on this device';
     $('#typing').hidden = true;
   }
   // The original visible sample transcript is deliberately replaced with an empty conversation.
@@ -206,9 +206,9 @@
   const typing = $('#typing');
   typing.innerHTML = '<span class="typing-bubble" aria-label="Support is typing"><i></i><i></i><i></i></span>';
   typing.hidden = true;
-  $('.support-agent small').textContent = 'AI support � Demo � No live service connected';
+  $('.support-agent small').textContent = 'AI support · Demo · No live service connected';
   $('.local-note').id = 'local-note';
-  $('#local-note').textContent = 'Demo chat � Messages and photos stay on this device';
+  $('#local-note').textContent = 'Demo chat · Messages and photos stay on this device';
   const transferActions = $('#transferActions');
   transferActions.innerHTML = '<button id="requestAgent" type="button">Request an agent</button>';
   $('#requestAgent').addEventListener('click', requestTransferConfirmation);
@@ -225,17 +225,17 @@
     transferActions.replaceChildren();
     const status = $('.support-agent small');
     let remaining = 15;
-    const cancel = document.createElement('button'); cancel.type='button'; cancel.textContent='Cancel transfer'; cancel.onclick=()=>{clearInterval(transferTick);transferTick=null;$('#typing').hidden=true;status.textContent='AI support � Demo � No live service connected';$('#local-note').textContent='Transfer simulation cancelled � No live support service is connected';addHistoryMessage('System','The simulated transfer was cancelled.',false);const retry=document.createElement('button');retry.type='button';retry.textContent='Request an agent';retry.onclick=requestTransferConfirmation;transferActions.replaceChildren(retry);};
+    const cancel = document.createElement('button'); cancel.type='button'; cancel.textContent='Cancel transfer'; cancel.onclick=()=>{clearInterval(transferTick);transferTick=null;$('#typing').hidden=true;status.textContent='AI support · Demo · No live service connected';$('#local-note').textContent='Transfer simulation cancelled · No live support service is connected';addHistoryMessage('System','The simulated transfer was cancelled.',false);const retry=document.createElement('button');retry.type='button';retry.textContent='Request an agent';retry.onclick=requestTransferConfirmation;transferActions.replaceChildren(retry);};
     transferActions.append(cancel);
-    const update = () => { status.textContent = `Connecting to support � 00:${String(remaining).padStart(2,'0')}`; };
+    const update = () => { status.textContent = `Connecting to support · 00:${String(remaining).padStart(2,'0')}`; };
     update(); $('#typing').hidden = false;
     clearInterval(transferTick);
     transferTick = setInterval(() => {
       remaining -= 1;
       if (remaining <= 0) {
         clearInterval(transferTick); transferTick = null; $('#typing').hidden = true;
-        status.textContent = 'AI support � Demo � No live service connected';
-        $('#local-note').textContent = 'Transfer simulation ended � No live support service is connected';
+        status.textContent = 'AI support · Demo · No live service connected';
+        $('#local-note').textContent = 'Transfer simulation ended · No live support service is connected';
         addHistoryMessage('System','The demo transfer ended. No live support agent is connected.',false);
         const retry = document.createElement('button'); retry.textContent = 'Request an agent'; retry.onclick=requestTransferConfirmation; transferActions.append(retry);
       } else update();
@@ -285,7 +285,7 @@
     pendingPhotos.forEach((p,i) => {
       const item = document.createElement('div'); item.className = 'attachment-thumb';
       const img = document.createElement('img'); img.src = p.data; img.alt = p.name;
-      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent='x'; remove.setAttribute('aria-label','Remove attached photo');
+      const remove = document.createElement('button'); remove.type = 'button'; remove.textContent='×'; remove.setAttribute('aria-label','Remove attached photo');
       remove.onclick = () => { pendingPhotos.splice(i,1); renderPreviews(); };
       item.append(img,remove); previewBox.append(item);
     });
@@ -304,7 +304,7 @@
     const host = $('#historyBody',panel);
     if (tab === 'messages') {
       if (!data.support.length) host.innerHTML = '<div class="empty-state">No saved support messages.</div>';
-      else [...data.support].reverse().forEach(m => {const row=document.createElement('div');row.className='history-message';row.innerHTML=`<strong>${esc(m.who)} � ${esc(stamp(m.at))}</strong><div>${esc(m.text || 'Photo attachment')}</div>`;host.append(row);});
+      else [...data.support].reverse().forEach(m => {const row=document.createElement('div');row.className='history-message';row.innerHTML=`<strong>${esc(m.who)} · ${esc(stamp(m.at))}</strong><div>${esc(m.text || 'Photo attachment')}</div>`;host.append(row);});
     } else {
       if (!data.activity.length) host.innerHTML = '<div class="empty-state">No activity yet.</div>';
       else data.activity.forEach(a => {const row=document.createElement('div');row.className='activity-item';row.textContent=a.text;const small=document.createElement('small');small.textContent=new Date(a.at).toLocaleString();row.append(small);host.append(row);});
@@ -341,7 +341,7 @@
 
   function assistantPreferences() {
     const voices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
-    const voiceOptions = ['<option value="">System default</option>', ...voices.map(v=>`<option value="${esc(v.name)}" ${data.prefs.voice===v.name?'selected':''}>${esc(v.name)}${v.lang?' � '+esc(v.lang):''}</option>`)].join('');
+    const voiceOptions = ['<option value="">System default</option>', ...voices.map(v=>`<option value="${esc(v.name)}" ${data.prefs.voice===v.name?'selected':''}>${esc(v.name)}${v.lang?' · '+esc(v.lang):''}</option>`)].join('');
     openDialog('Assistant preferences', 'Voice output and the orb are local previews. No AI service is connected.', `<label>Assistant personality<select name="personality"><option ${data.prefs.personality==='Calm'?'selected':''}>Calm</option><option ${data.prefs.personality==='Natural'?'selected':''}>Natural</option><option ${data.prefs.personality==='Energetic'?'selected':''}>Energetic</option></select></label><label>Voice<select name="voice">${voiceOptions}</select></label><label>Wake phrase<input name="wake" value="${esc(data.prefs.wake)}"></label><label>Speaking speed <input name="rate" type="range" min="0.65" max="1.45" step="0.05" value="${data.prefs.rate}"></label><label>Speaking pitch <input name="pitch" type="range" min="0.65" max="1.45" step="0.05" value="${data.prefs.pitch}"></label><label style="display:flex;align-items:center;gap:9px"><input name="speakReplies" type="checkbox" ${data.prefs.speakReplies?'checked':''}> Speak command confirmations</label><div class="panel-actions"><button type="button" id="voiceTest">Play voice preview</button><button type="submit" class="primary">Save preferences</button></div>`, []);
     const content=$('#modalContent');
     content.innerHTML=`<form id="prefsForm" class="form-grid">${content.innerHTML}</form>`;
@@ -371,7 +371,7 @@
     openDialog(title, 'This setting is stored as a local demo preference. A real account service is not connected.');
   }
   $$('.list-row[data-modal]').forEach(row => row.addEventListener('click', () => showAccountSetting(row.dataset.modal)));
-  const memoryRow=document.createElement('button');memoryRow.className='list-row';memoryRow.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7c.5.4 1 1.2 1 1.8h6c0-.6.5-1.4 1-1.8A7 7 0 0 0 12 3Zm-2 18h4m-4-3h4"/></svg>Memory management<span class="chevron">></span>';memoryRow.addEventListener('click',()=>memorySettings());
+  const memoryRow=document.createElement('button');memoryRow.className='list-row';memoryRow.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-4 12.7c.5.4 1 1.2 1 1.8h6c0-.6.5-1.4 1-1.8A7 7 0 0 0 12 3Zm-2 18h4m-4-3h4"/></svg>Memory management<span class="chevron">›</span>';memoryRow.addEventListener('click',()=>memorySettings());
   const assistantList=$$('.list-label').find(x=>x.textContent.trim()==='YOUR ASSISTANT')?.nextElementSibling;
   const activityRow=$$('.list-row').find(x=>x.textContent.includes('Activity history'));
   if(activityRow) activityRow.after(memoryRow);
@@ -405,13 +405,13 @@
     $('#enableNotifications').onclick=async()=>{if(!('Notification' in window)){toast('Notifications are unavailable in this browser');return;}const result=await Notification.requestPermission();toast(`Browser notifications: ${result}`);notificationSettings();};
   }
   function privacySettings() {
-    openDialog('Privacy & permissions','This demo keeps settings, photos, and chat in this browser's local storage. Nothing is sent to a service.',`<label class="inline-row"><span>Keep support history on this device</span><input id="keepHistory" class="setting-toggle" type="checkbox" ${data.prefs.keepHistory?'checked':''}></label><label class="inline-row"><span>Allow local photo previews</span><input id="localPhotos" class="setting-toggle" type="checkbox" ${data.prefs.localPhotos?'checked':''}></label><label class="inline-row"><span>Use camera sample previews</span><input id="privateCameras" class="setting-toggle" type="checkbox" ${data.prefs.privateCameras?'checked':''}></label><button class="outline-btn" id="clearActivity">Clear local activity history</button>`);
+    openDialog('Privacy & permissions','This demo keeps settings, photos, and chat in this browser’s local storage. Nothing is sent to a service.',`<label class="inline-row"><span>Keep support history on this device</span><input id="keepHistory" class="setting-toggle" type="checkbox" ${data.prefs.keepHistory?'checked':''}></label><label class="inline-row"><span>Allow local photo previews</span><input id="localPhotos" class="setting-toggle" type="checkbox" ${data.prefs.localPhotos?'checked':''}></label><label class="inline-row"><span>Use camera sample previews</span><input id="privateCameras" class="setting-toggle" type="checkbox" ${data.prefs.privateCameras?'checked':''}></label><button class="outline-btn" id="clearActivity">Clear local activity history</button>`);
     $('#keepHistory').onchange=e=>{data.prefs.keepHistory=e.target.checked;if(!e.target.checked)data.support=[];persist();};$('#localPhotos').onchange=e=>{data.prefs.localPhotos=e.target.checked;persist();};$('#privateCameras').onchange=e=>{data.prefs.privateCameras=e.target.checked;persist();};
     $('#clearActivity').onclick=()=>openDialog('Clear activity history?','This removes the activity list saved on this device.', '',[{label:'Cancel',run:closeDialog},{label:'Clear history',primary:true,run:()=>{data.activity=[];persist();closeDialog();toast('Activity cleared');}}]);
   }
   function manageCommandsRoutines() {
-    const commands=data.commands.map((c,i)=>`<div class="device-manage-row"><div class="device-meta"><strong>${esc(c.name)}</strong><small>"${esc(c.trigger)}"  ${esc(c.action)}</small></div><button data-command-remove="${i}" class="mini-button danger">Remove</button></div>`).join('')||'<div class="empty-state">No custom commands saved.</div>';
-    const routines=data.routines.map((r,i)=>`<div class="device-manage-row"><div class="device-meta"><strong>${esc(r.name)}</strong><small>${esc(r.time)} � ${esc(r.action)} � app must stay open</small></div><button data-routine-remove="${i}" class="mini-button danger">Remove</button></div>`).join('')||'<div class="empty-state">No scheduled routines.</div>';
+    const commands=data.commands.map((c,i)=>`<div class="device-manage-row"><div class="device-meta"><strong>${esc(c.name)}</strong><small>“${esc(c.trigger)}” → ${esc(c.action)}</small></div><button data-command-remove="${i}" class="mini-button danger">Remove</button></div>`).join('')||'<div class="empty-state">No custom commands saved.</div>';
+    const routines=data.routines.map((r,i)=>`<div class="device-manage-row"><div class="device-meta"><strong>${esc(r.name)}</strong><small>${esc(r.time)} · ${esc(r.action)} · app must stay open</small></div><button data-routine-remove="${i}" class="mini-button danger">Remove</button></div>`).join('')||'<div class="empty-state">No scheduled routines.</div>';
     openDialog('Custom commands & routines','Stored on this device. Scheduled routines run only while this demo is open.',`<strong>Custom commands</strong><div class="device-manage">${commands}</div><form id="commandSaveForm" class="form-grid">${makeField('Command name','name')}${makeField('Phrase to say','trigger')}${makeField('Action (example: turn on lights)','action')}<button class="primary-btn" type="submit">Add command</button></form><strong>Scheduled routines</strong><div class="device-manage">${routines}</div><form id="routineSaveForm" class="form-grid">${makeField('Routine name','name')}${makeField('Time','time','time','22:30')}${makeField('Action','action','text','turn off lights')}<button class="primary-btn" type="submit">Schedule routine</button></form>`);
     $$('[data-command-remove]').forEach(b=>b.onclick=()=>{data.commands.splice(Number(b.dataset.commandRemove),1);persist();manageCommandsRoutines();});
     $$('[data-routine-remove]').forEach(b=>b.onclick=()=>{data.routines.splice(Number(b.dataset.routineRemove),1);persist();manageCommandsRoutines();});
@@ -421,8 +421,8 @@
 
   function renderDeviceManager() {
     const grouped={};data.devices.forEach(d=>(grouped[d.room||'Other']??=[]).push(d));
-    const body=Object.entries(grouped).map(([room,items])=>`<div class="list-label">${esc(room.toUpperCase())}</div>${items.map(d=>`<div class="device-manage-row" data-device-id="${esc(d.id)}"><span class="status-dot ${d.connected?'online':''}"></span><div class="device-meta"><strong>${esc(d.name)}</strong><small>${esc(d.type)} � ${d.connected?'Connected � Demo':'Disconnected'}</small></div><button data-device-action="rename" data-id="${esc(d.id)}">Rename</button><button data-device-action="connection" data-id="${esc(d.id)}">${d.connected?'Disconnect':'Connect'}</button><button data-device-action="remove" data-id="${esc(d.id)}" class="mini-button danger">x</button></div>`).join('')}`).join('');
-    const panel=createPanel('Manage devices','Every listed device is simulated until a real integration is connected.',`<div class="device-manage">${body||'<div class="empty-state">No devices yet.</div>'}</div><div class="panel-actions"><button class="primary" id="panelAddDevice">+ Add device</button></div>`);
+    const body=Object.entries(grouped).map(([room,items])=>`<div class="list-label">${esc(room.toUpperCase())}</div>${items.map(d=>`<div class="device-manage-row" data-device-id="${esc(d.id)}"><span class="status-dot ${d.connected?'online':''}"></span><div class="device-meta"><strong>${esc(d.name)}</strong><small>${esc(d.type)} · ${d.connected?'Connected · Demo':'Disconnected'}</small></div><button data-device-action="rename" data-id="${esc(d.id)}">Rename</button><button data-device-action="connection" data-id="${esc(d.id)}">${d.connected?'Disconnect':'Connect'}</button><button data-device-action="remove" data-id="${esc(d.id)}" class="mini-button danger">×</button></div>`).join('')}`).join('');
+    const panel=createPanel('Manage devices','Every listed device is simulated until a real integration is connected.',`<div class="device-manage">${body||'<div class="empty-state">No devices yet.</div>'}</div><div class="panel-actions"><button class="primary" id="panelAddDevice">＋ Add device</button></div>`);
     panel.querySelector('#panelAddDevice').onclick=()=>addDeviceDialog();
     $$('[data-device-action]',panel).forEach(b=>b.onclick=()=>deviceAction(b.dataset.id,b.dataset.deviceAction));
   }
@@ -435,14 +435,14 @@
   function deviceAction(id, action) {
     const d=data.devices.find(x=>x.id===id);if(!d)return;
     if(action==='rename')openDialog('Rename device','Name is saved locally.',`<form id="renameDevice" class="form-grid">${makeField('Device name','name','text',d.name)}<button class="primary-btn" type="submit">Save name</button></form>`);
-    else if(action==='connection'){d.connected=!d.connected;persist();renderDeviceManager();toast(`${d.name}: ${d.connected?'connected':'disconnected'} � demo`);return;}
-    else if(action==='remove')openDialog('Remove this demo device?',`${d.name} will be removed from this device's local demo list.`, '',[{label:'Cancel',run:closeDialog},{label:'Remove device',primary:true,run:()=>{data.devices=data.devices.filter(x=>x.id!==id);persist();closeDialog();renderDeviceManager();logActivity(`Removed demo device: ${d.name}`);}}]);
+    else if(action==='connection'){d.connected=!d.connected;persist();renderDeviceManager();toast(`${d.name}: ${d.connected?'connected':'disconnected'} · demo`);return;}
+    else if(action==='remove')openDialog('Remove this demo device?',`${d.name} will be removed from this device’s local demo list.`, '',[{label:'Cancel',run:closeDialog},{label:'Remove device',primary:true,run:()=>{data.devices=data.devices.filter(x=>x.id!==id);persist();closeDialog();renderDeviceManager();logActivity(`Removed demo device: ${d.name}`);}}]);
     const form=$('#renameDevice');if(form)form.onsubmit=e=>{e.preventDefault();d.name=new FormData(form).get('name')?.toString().trim()||d.name;persist();closeDialog();renderDeviceManager();toast('Device renamed');};
   }
   function showLights() {
     const lights=data.devices.filter(d=>d.type==='Lights');
-    const html=lights.map(d=>`<div class="light-line"><span class="light-name"><strong>${esc(d.name)}</strong><small>${esc(d.room)} � ${d.connected?'Connected � Demo':'Disconnected'}</small></span><button class="tiny-toggle ${d.on?'on':''}" data-light-toggle="${esc(d.id)}" aria-label="Toggle ${esc(d.name)}"></button><div style="width:100%;flex-basis:100%;display:${d.on?'block':'none'}" class="brightness-wrap" data-brightness-wrap="${esc(d.id)}"><input type="range" min="1" max="100" value="${Number(d.brightness)||75}" data-brightness="${esc(d.id)}" aria-label="Brightness"><div class="range-value">${Number(d.brightness)||75}%</div></div></div>`).join('');
-    const panel=createPanel('Lights','Local demo controls � No smart-home integration is connected.',`${html||'<div class="empty-state">No light devices. Add one from Devices.</div>'}`);
+    const html=lights.map(d=>`<div class="light-line"><span class="light-name"><strong>${esc(d.name)}</strong><small>${esc(d.room)} · ${d.connected?'Connected · Demo':'Disconnected'}</small></span><button class="tiny-toggle ${d.on?'on':''}" data-light-toggle="${esc(d.id)}" aria-label="Toggle ${esc(d.name)}"></button><div style="width:100%;flex-basis:100%;display:${d.on?'block':'none'}" class="brightness-wrap" data-brightness-wrap="${esc(d.id)}"><input type="range" min="1" max="100" value="${Number(d.brightness)||75}" data-brightness="${esc(d.id)}" aria-label="Brightness"><div class="range-value">${Number(d.brightness)||75}%</div></div></div>`).join('');
+    const panel=createPanel('Lights','Local demo controls · No smart-home integration is connected.',`${html||'<div class="empty-state">No light devices. Add one from Devices.</div>'}`);
     $$('[data-light-toggle]',panel).forEach(b=>b.onclick=()=>{const d=data.devices.find(x=>x.id===b.dataset.lightToggle);d.on=!d.on;persist();showLights();logActivity(`${d.name} ${d.on?'turned on':'turned off'}`);});
     $$('[data-brightness]',panel).forEach(r=>r.oninput=()=>{const d=data.devices.find(x=>x.id===r.dataset.brightness);d.brightness=Number(r.value);$('.range-value',r.parentElement).textContent=`${d.brightness}%`;persist();});
   }
@@ -450,7 +450,7 @@
   function openCameraPanel() {
     if (!data.prefs.privateCameras) { createPanel('Cameras','Camera previews are turned off in Privacy & permissions.','<div class="empty-state">Turn camera sample previews on in Privacy & permissions to view simulated feeds.</div>'); return; }
     const cams=data.devices.filter(d=>d.type==='Camera');
-    const panel=createPanel('Cameras','Sample feeds only � No real camera connection is available.',`${cams.map(c=>`<div class="panel-card"><strong>${esc(c.name)}</strong><small>${esc(c.room)} � ${c.connected?'Connected � Demo':'Disconnected'}</small><div style="height:120px;background:linear-gradient(145deg,#292929,#111);border:1px solid #444;border-radius:13px;margin-top:12px;display:grid;place-items:center;color:#aaa;font-size:11px">SAMPLE FEED � NOT LIVE</div></div>`).join('')||'<div class="empty-state">No demo cameras added.</div>'}<div class="panel-actions"><button class="primary" id="manageCameras">Manage devices</button></div>`);
+    const panel=createPanel('Cameras','Sample feeds only · No real camera connection is available.',`${cams.map(c=>`<div class="panel-card"><strong>${esc(c.name)}</strong><small>${esc(c.room)} · ${c.connected?'Connected · Demo':'Disconnected'}</small><div style="height:120px;background:linear-gradient(145deg,#292929,#111);border:1px solid #444;border-radius:13px;margin-top:12px;display:grid;place-items:center;color:#aaa;font-size:11px">SAMPLE FEED · NOT LIVE</div></div>`).join('')||'<div class="empty-state">No demo cameras added.</div>'}<div class="panel-actions"><button class="primary" id="manageCameras">Manage devices</button></div>`);
     panel.querySelector('#manageCameras').onclick=renderDeviceManager;
   }
   function videoTrackEnded(){screenStream?.getVideoTracks()[0]?.addEventListener('ended',()=>{screenStream=null;$('#screenShareState').textContent='Screen sharing inactive';$('#shareBtn').textContent='Request screen sharing';});}
@@ -522,7 +522,7 @@
     toast('No AI service is connected. You can still control demo lights, cameras, and timers.');
     if(data.prefs.speakReplies)speak('No AI service is connected.');else setOrbState('idle');
   }
-  function runCommandAction(action, label='Custom command') {const text=String(action).toLowerCase();if(text.includes('light')){const on=!/(off|turn off|switch off)/.test(text);data.devices.filter(d=>d.type==='Lights').forEach(d=>d.on=on);persist();setMainLight();toast(`${label}: demo lights ${on?'on':'off'}`);}else if(text.includes('timer')){startTimer(5*60*1000);toast(`${label}: five-minute timer started`);}else if(text.includes('camera')){showScreen('devices');openCameraPanel();}else toast(`${label} � action saved: ${action}`);if(data.prefs.speakReplies)speak(`${label} complete.`);else setOrbState('idle');}
+  function runCommandAction(action, label='Custom command') {const text=String(action).toLowerCase();if(text.includes('light')){const on=!/(off|turn off|switch off)/.test(text);data.devices.filter(d=>d.type==='Lights').forEach(d=>d.on=on);persist();setMainLight();toast(`${label}: demo lights ${on?'on':'off'}`);}else if(text.includes('timer')){startTimer(5*60*1000);toast(`${label}: five-minute timer started`);}else if(text.includes('camera')){showScreen('devices');openCameraPanel();}else toast(`${label} · action saved: ${action}`);if(data.prefs.speakReplies)speak(`${label} complete.`);else setOrbState('idle');}
   $('#commandForm').addEventListener('submit',e=>{e.preventDefault();handleCommand($('#commandInput').value);});
 
   function showTimerFromShortcut(){showTimerPanel();}
@@ -532,7 +532,7 @@
     quick.forEach(b=>{b.onclick=()=>{const action=b.dataset.quick;if(action==='Lights')showLights();else if(action==='Cameras'){showScreen('devices');openCameraPanel();}else showTimerFromShortcut();};});
   }
   installLightsAndTimerActions();
-  $('#lightsToggle').addEventListener('click',()=>{const light=data.devices.find(d=>d.id==='lights-living');if(light){light.on=!light.on;persist();setMainLight();logActivity(`Living room lights ${light.on?'on':'off'}`);toast(`Living room lights ${light.on?'on':'off'} � demo`);}});
+  $('#lightsToggle').addEventListener('click',()=>{const light=data.devices.find(d=>d.id==='lights-living');if(light){light.on=!light.on;persist();setMainLight();logActivity(`Living room lights ${light.on?'on':'off'}`);toast(`Living room lights ${light.on?'on':'off'} · demo`);}});
 
   // Activity opens from the top-left icon; a short press preserves the familiar menu affordance.
   $('#menuBtn').addEventListener('click',e=>{e.stopImmediatePropagation();$('#menuPanel').classList.remove('open');renderActivityPanel();},{capture:true});
@@ -549,4 +549,3 @@
   logActivity('Opened Chat. demo');
   window.ChatApp={data,persist,logActivity,addSupportPrompt,openDialog,closeDialog,createPanel,closePanel,showScreen,setOrbState,speak,toast,currentProfile,handleCommand,stopLegacyTimer:()=>{if(timerTick){clearInterval(timerTick);timerTick=null;}},stopRoutineTicker:()=>{if(routineTick){clearInterval(routineTick);routineTick=null;}}};
 })();
-
