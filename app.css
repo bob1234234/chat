@@ -164,3 +164,26 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
   }
 }
 
+/* Final phone layout overrides: anchor the dock to the viewport and keep Assistant on one screen. */
+@media(max-width:600px){
+  html,body{background:#030303}
+  .app{height:100vh;height:100svh}
+  .down{display:none!important}
+  .dock{position:fixed!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+  .footer{bottom:max(4px,calc(env(safe-area-inset-bottom,0px) - 20px))!important}
+  .screen.assistant-screen.active{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-evenly;
+    overflow:hidden;
+    inset:calc(82px + env(safe-area-inset-top,0px)) 0 calc(100px + env(safe-area-inset-bottom,0px));
+    padding:8px 22px 0;
+  }
+  .assistant-screen .orb{width:clamp(112px,20dvh,164px);height:clamp(112px,20dvh,164px);margin:0;flex:none}
+  .assistant-screen .quick,.assistant-screen .command,.assistant-screen .voice-caption,.assistant-screen .tagline{margin:0}
+  .assistant-screen .quick{flex:none}
+  .assistant-screen .command{width:calc(100% + 22px);flex:none}
+  .assistant-screen .voice-caption{flex:none}
+}
+
