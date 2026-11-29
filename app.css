@@ -195,8 +195,6 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
   }
   .overlay.open{animation:supportBottomIn .34s cubic-bezier(.2,.8,.2,1) both}
   .overlay .messages{min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .modal{position:fixed;align-items:flex-end;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 8px)!important}
-  .modal-box{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);border-radius:26px 26px 22px 22px}
 }
 @keyframes supportBottomIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
 
@@ -207,7 +205,33 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
   .panel-overlay .panel-body{flex:1;min-height:0}
   .panel-overlay.conversation-frame .panel-body{display:flex;flex-direction:column;overflow:hidden}
   .panel-overlay.conversation-frame .conversation-thread{flex:1;min-height:0;max-height:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-  .modal{position:fixed;align-items:flex-end;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 8px)!important}
-  .modal-box{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);border-radius:26px 26px 22px 22px}
+  .modal {
+    position: fixed;
+    inset: 0;
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-box {
+    width: 100%;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 12px);
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    border-radius: 26px 26px 0 0;
+    overscroll-behavior: contain;
+  }
+  .modal.open .modal-box {
+    animation: phoneSheetIn .32s cubic-bezier(.18,.8,.2,1) both;
+  }
+  .modal.open.closing .modal-box {
+    animation: phoneSheetOut .22s ease-in both;
+  }
   .orb.listening[data-audio-meter="true"] .wave i,.orb.speaking[data-speech-meter="true"] .wave i{animation:none!important}
+}
+
+@keyframes phoneSheetIn {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes phoneSheetOut {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
 }
