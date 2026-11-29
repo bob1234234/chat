@@ -200,3 +200,14 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
 }
 @keyframes supportBottomIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
 
+/* Unified mobile conversation frame and speech-reactive waveform. */
+@media(max-width:600px){
+  .panel-overlay{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 8px) 8px calc(env(safe-area-inset-bottom,0px) + 8px);padding:20px 15px 14px;border-radius:28px;transform:translateY(32px);transition:opacity .3s ease,transform .34s cubic-bezier(.2,.8,.2,1)}
+  .panel-overlay.open{animation:supportBottomIn .34s cubic-bezier(.2,.8,.2,1) both}
+  .panel-overlay .panel-body{flex:1;min-height:0}
+  .panel-overlay.conversation-frame .panel-body{display:flex;flex-direction:column;overflow:hidden}
+  .panel-overlay.conversation-frame .conversation-thread{flex:1;min-height:0;max-height:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  .modal{position:fixed;align-items:flex-end;padding:0 8px calc(env(safe-area-inset-bottom,0px) + 8px)!important}
+  .modal-box{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px);border-radius:26px 26px 22px 22px}
+  .orb.listening[data-audio-meter="true"] .wave i,.orb.speaking[data-speech-meter="true"] .wave i{animation:none!important}
+}
