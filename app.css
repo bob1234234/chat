@@ -93,6 +93,14 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
 .message{animation:supportMessageIn .28s cubic-bezier(.2,.75,.25,1) both;transform-origin:left center}.message.mine{transform-origin:right center}.typing:not([hidden]){animation:typingFadeIn .2s ease both}@keyframes supportMessageIn{from{opacity:0;transform:translateY(9px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes typingFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.message,.typing:not([hidden]){animation:none}}
 
+/* Keep the tab dock close to the iPhone home area and paint the full safe area black. */
+@media(max-width:600px){
+  html,body{background:#030303}
+  .app{height:100vh;height:100dvh}
+  .dock{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .footer{bottom:env(safe-area-inset-bottom,0px)}
+}
+
 
 /* iPhone PWA viewport: fill the display, respect the sensor/status safe area, and keep focus from zooming inputs. */
 @media (max-width: 600px) {
@@ -155,3 +163,4 @@ button:active{transform:scale(.965);filter:brightness(1.18)}
     font-size: 16px !important;
   }
 }
+
